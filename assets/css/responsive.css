@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Pacific Breeze Cleaning — responsive enhancements (mobile-first, min-width)
+   Breakpoints: 576 / 768 / 992 / 1200 / 1400
+   ========================================================================== */
+
+/* ---------- Very small phones (≤ 359px) ---------- */
+@media (max-width: 359.98px) {
+  :root { --gutter: 1rem; }
+  .hero__actions .btn-pb { width: 100%; }
+  .btn-pb { padding-inline: 1.25rem; }
+  .areas__list { grid-template-columns: 1fr; }
+  .why-item { grid-template-columns: 1fr; }
+  .why-item__icon { grid-row: auto; width: 56px; height: 56px; }
+  .step { grid-template-columns: 64px 1fr; }
+  .step__icon { width: 64px; height: 64px; }
+  .steps__list::before { left: 31px; }
+  .about__badge { padding: 0.65rem 0.85rem; }
+  .about__badge strong { font-size: 1.75rem; }
+}
+
+/* ---------- ≥ 576px ---------- */
+@media (min-width: 576px) {
+  .check-list { grid-template-columns: 1fr 1fr; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; }
+  .bento { grid-auto-rows: 190px; gap: 1rem; }
+  .hero__badge { left: 1.5rem; bottom: 1.5rem; }
+}
+
+/* ---------- ≥ 768px (tablet) ---------- */
+@media (min-width: 768px) {
+  :root { --header-h: 92px; }
+  .section-head:not(.section-head--center) { grid-template-columns: 1.15fr 1fr; align-items: end; gap: 3rem; }
+  .section-head .section-lede { justify-self: end; }
+
+  .trust__list { grid-template-columns: repeat(4, 1fr); gap: 0; padding-bottom: 0; }
+  .trust__list li { padding: 0.5rem 1.5rem; border-left: 1px solid var(--c-line); }
+  .trust__list li:first-child { border-left: 0; padding-left: 0; }
+
+  .services__grid { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; }
+  .also__groups { grid-template-columns: auto 1fr; gap: 2.5rem 4rem; }
+
+  .about__media { margin-inline: auto; }
+  .why__grid { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+
+  .steps__curve { display: block; position: absolute; left: 0; top: 0; width: 100%; height: 140px; pointer-events: none; }
+  .steps__list { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .steps__list::before { display: none; }
+  .step { display: block; text-align: center; padding-top: 32px; }
+  .step__icon { margin: 0 auto 1.25rem; box-shadow: 0 0 0 10px var(--c-ivory); }
+  .step p { margin-inline: auto; }
+
+  .hero__shape { aspect-ratio: 16 / 11; }
+  .contact__sparkle--b { display: block; }
+  .bento { grid-auto-rows: 210px; }
+  .faq__grid { gap: 3rem; }
+
+  .mobile-bar { display: none; }
+  .site-footer { padding-bottom: 1.5rem; }
+}
+
+/* ---------- ≥ 992px (desktop navigation + two-column layouts) ---------- */
+@media (min-width: 992px) {
+  :root { --header-h: 100px; --fs-hero: clamp(3.25rem, 0.5rem + 4.3vw, 4.75rem); }
+
+  .site-header { padding: 20px 0; }
+  .site-header.is-scrolled { padding: 8px 0; }
+  .navbar-brand img { width: 156px; }
+  .site-header.is-scrolled .navbar-brand img { width: 116px; }
+
+  .offcanvas-body { padding: 0; flex-direction: row; align-items: center; justify-content: flex-end; gap: 1.25rem; overflow: visible; }
+  /* Bootstrap's desktop navbar rule reads these variables (and outranks plain .nav-link), so set them here */
+  .navbar { --bs-navbar-nav-link-padding-x: 1rem; }
+  .navbar-nav { --bs-nav-link-padding-y: 0.6rem; flex-direction: row; align-items: center; gap: 0.25rem; }
+  .nav-link { padding: 0.6rem 0.95rem; font-size: 0.9375rem; border-bottom: 0; border-radius: 999px; }
+  button.nav-link { width: auto; border-bottom: 0; }
+  .nav-link:hover, .nav-link.show { background: rgba(197, 231, 232, 0.1); }
+  .dropdown-menu {
+    min-width: 280px; margin-top: 0.85rem !important; padding: 0.5rem; background: var(--c-ocean); border: 1px solid var(--c-line-light);
+    border-radius: 18px; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.8);
+  }
+  .dropdown-item { padding: 0.75rem 1rem; font-size: 0.9375rem; }
+  .nav-cta { align-self: center; margin: 0; min-height: 46px; padding: 0.65rem 1.5rem; }
+
+  .hero { padding-top: calc(var(--header-h) + 2rem); min-height: min(100svh, 900px); display: flex; align-items: center; }
+  .hero .container-xl { width: 100%; }
+  .hero__inner { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 3rem; }
+  .hero__shape { aspect-ratio: auto; height: clamp(520px, 72vh, 700px); clip-path: url(#mask-hero); }
+  .hero__badge { left: -1.25rem; bottom: 3rem; }
+  .sparkle--a { right: 12%; top: -14px; width: 42px; height: 42px; }
+  .sparkle--b { left: -10px; top: 18%; width: 22px; height: 22px; }
+
+  .trust { padding-top: 2.25rem; }
+
+  .about__grid { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 6vw, 7rem); }
+  .about__media { margin-inline: 0; }
+
+  .areas__grid { grid-template-columns: 1.05fr 1fr; gap: clamp(3rem, 6vw, 7rem); }
+  .faq__grid { grid-template-columns: 0.8fr 1.2fr; gap: clamp(3rem, 6vw, 6rem); align-items: start; }
+  .faq__intro { position: sticky; top: 7rem; }
+  .contact__grid { grid-template-columns: 1fr 1.1fr; gap: clamp(3rem, 6vw, 6rem); }
+
+  .footer__grid { grid-template-columns: 1.5fr 1fr 1.25fr 1fr 1.35fr; gap: 2rem; }
+  .footer__brand { grid-column: auto; }
+
+  /* Bento gallery: 12-col asymmetric composition, no empty cells */
+  .bento { grid-template-columns: repeat(12, 1fr); grid-auto-rows: 250px; gap: 1.25rem; }
+  .bento__item--a { grid-column: span 5; grid-row: span 2; }
+  .bento__item--b { grid-column: span 4; }
+  .bento__item--c { grid-column: span 3; grid-row: span 2; }
+  .bento__item--d { grid-column: span 4; }
+  .bento__item--e { grid-column: span 4; grid-row: auto; }
+  .bento__item--f { grid-column: span 3; }
+  .bento__item--g { grid-column: span 5; }
+  .bento__frame--lg { border-radius: 44px 44px 44px 160px; }
+  .bento__frame--pill { border-radius: 120px 26px 120px 26px; }
+}
+
+/* ---------- ≥ 1200px ---------- */
+@media (min-width: 1200px) {
+  .services__grid { grid-template-columns: repeat(4, 1fr); gap: 1.5rem; align-items: stretch; }
+
+  .why__layout { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; }
+  .why__intro { position: sticky; top: 7rem; }
+  .why-item { padding: 1.75rem 0; }
+  .step__icon { width: 80px; height: 80px; }
+  .step { padding-top: 30px; }
+}
+
+/* ---------- ≥ 1400px ---------- */
+@media (min-width: 1400px) {
+  .container-xl { max-width: 1360px; }
+  .hero__inner { gap: 4rem; }
+  .bento { grid-auto-rows: 270px; }
+}
+
+/* ---------- Short landscape phones ---------- */
+@media (max-height: 520px) and (orientation: landscape) {
+  .offcanvas-body { overflow-y: auto; }
+  .nav-link { padding: 0.55rem 0; font-size: 1.125rem; }
+}
